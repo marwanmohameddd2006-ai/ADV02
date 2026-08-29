@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Reflection.Emit;
 using System.Text;
 using static System.Net.WebRequestMethods;
 
@@ -22,8 +24,19 @@ namespace Assignment_2_ADV.Products
         public static bool IsClothingsUnder100(Product product) => (product.Category == "Clothing" && product.Stock > 0);
         #endregion
 
-        public static void SmallReport(Product p)=> Console.WriteLine($"{p.Name} - Price= {p.Price}$  ");
+        #region Method
+        public static void SmallReport(Product p) => Console.WriteLine($"{p.Name} - Price= {p.Price}$  ");
         public static void DetailedReport(Product p) => Console.WriteLine($"[{p.Category}] Name= {p.Name} | Price :{p.Price}$ | Stock : {p.Stock} ");
+        public static string SummaryList (Product p) => $"{p.Name} (Price :{p.Price}$)";
+        public static string PriceLabel (Product p)
+        {
+            if (p.Price > 100)
+            {
+                return $"{p.Name} : Expensive!";
+            } 
+            else
+                return $"{p.Name} : Affordable";
+        }
         public override string ToString() => $"{Name} - Price= {Price}$ ( Stock : {Stock} ) ";
 
         public static List<Product> SearchProducts(List<Product> products, Func<Product, bool> filter)
@@ -43,11 +56,7 @@ namespace Assignment_2_ADV.Products
             return p1;
         }
 
-        
-        
-        
-
-        public static List<Product> PrintReport(List<Product> products , Action<Product> pro)
+        public static List<Product> PrintReport(List<Product> products, Action<Product> pro)
         {
             List<Product> p1 = new();
 
@@ -59,7 +68,24 @@ namespace Assignment_2_ADV.Products
                 }
             }
             return p1;
-        }
+        } 
+        public static List<string> TransformProducts(List<Product> products, Func<Product,string> pro)
+        {
+            List<string> p1 = new();
+
+            if (products.Count > 0 && products is not null)
+            {
+                foreach (Product p in products)
+                {
+                    string s = pro.Invoke(p);
+                    p1.Add(s);
+                }
+            }
+           return p1;
+        } 
+
+
+        #endregion
     }
 
 }

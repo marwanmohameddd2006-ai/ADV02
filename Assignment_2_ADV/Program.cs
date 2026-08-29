@@ -55,7 +55,23 @@ namespace Assignment_2_ADV
 
             #region Task03-Custom Report Generator 
             #region 03.1
-            List<Product> products = Product.PrintReport(catalog , Product.DetailedReport);
+           // List<Product> products = Product.PrintReport(catalog , Product.DetailedReport);
+            #endregion
+
+            #region 03.2
+            //List<string> products2 = Product.TransformProducts(catalog, Product.SummaryList);
+            //Console.WriteLine("...SummaryList-");
+            //foreach (string product in products2)
+            //    Console.WriteLine(product);
+
+            //Console.WriteLine("\n");
+
+            //List<string> products3 = Product.TransformProducts(catalog, Product.PriceLabel);
+            //Console.WriteLine("...PriceLabel-");
+            //foreach (string product in products3)
+            //    Console.WriteLine(product);
+
+
             #endregion
             #endregion
 
