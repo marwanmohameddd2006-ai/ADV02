@@ -37,6 +37,20 @@ namespace Assignment_2_ADV.Products
             else
                 return $"{p.Name} : Affordable";
         }
+
+        public static bool LowStock(Product p)
+        {
+            bool result=false;
+
+            if(p.Stock < 20)
+            {
+                Console.WriteLine($"[LOW STOCK] {p.Name}: only {p.Stock} left");
+                result = true;
+            }
+
+            return result;
+          
+        }
         public override string ToString() => $"{Name} - Price= {Price}$ ( Stock : {Stock} ) ";
 
         public static List<Product> SearchProducts(List<Product> products, Func<Product, bool> filter)
@@ -79,6 +93,22 @@ namespace Assignment_2_ADV.Products
                 {
                     string s = pro.Invoke(p);
                     p1.Add(s);
+                }
+            }
+           return p1;
+        } 
+        public static List<Product> FilterProducts(List<Product> products, Predicate<Product> pro)
+        {
+            List<Product> p1 = new();
+
+            if (products.Count > 0 && products is not null)
+            {
+                foreach (Product p in products)
+                {
+                    if(pro.Invoke(p))
+                    {
+                        p1.Add(p);
+                    }
                 }
             }
            return p1;

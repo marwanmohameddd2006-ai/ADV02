@@ -55,7 +55,7 @@ namespace Assignment_2_ADV
 
             #region Task03-Custom Report Generator 
             #region 03.1
-           // List<Product> products = Product.PrintReport(catalog , Product.DetailedReport);
+            // List<Product> products = Product.PrintReport(catalog , Product.DetailedReport);
             #endregion
 
             #region 03.2
@@ -71,7 +71,10 @@ namespace Assignment_2_ADV
             //foreach (string product in products3)
             //    Console.WriteLine(product);
 
+            #endregion
 
+            #region 03.3
+            //List<Product> products4 = Product.FilterProducts(catalog, Product.LowStock);
             #endregion
             #endregion
 
