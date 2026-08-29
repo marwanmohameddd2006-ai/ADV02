@@ -24,33 +24,39 @@ namespace Assignment_2_ADV
             #endregion
 
             #region Task01-Smart Product Search
-            
-            List<Product> IsElectronics = Product.SearchProducts(catalog , Product.IsElectronics);
-            Console.WriteLine("...Electronics-");
-            foreach (Product product in IsElectronics)
-                Console.WriteLine(product);
 
-            Console.WriteLine("\n");
+            //List<Product> IsElectronics = Product.SearchProducts(catalog , Product.IsElectronics);
+            //Console.WriteLine("...Electronics-");
+            //foreach (Product product in IsElectronics)
+            //    Console.WriteLine(product);
 
-            List<Product> IsUnder50 = Product.SearchProducts(catalog, Product.IsUnder50);
-            Console.WriteLine("...Under_50$-");
-            foreach (Product product in IsUnder50)
-                Console.WriteLine(product);
+            //Console.WriteLine("\n");
 
-            Console.WriteLine("\n");
+            //List<Product> IsUnder50 = Product.SearchProducts(catalog, Product.IsUnder50);
+            //Console.WriteLine("...Under_50$-");
+            //foreach (Product product in IsUnder50)
+            //    Console.WriteLine(product);
 
-            List<Product> IsInStock = Product.SearchProducts(catalog, Product.IsInStock);
-            Console.WriteLine("...InStock-");
-            foreach (Product product in IsInStock)
-                Console.WriteLine(product);
-            Console.WriteLine("\n");
+            //Console.WriteLine("\n");
 
-            List<Product> IsClothingsUnder100 = Product.SearchProducts(catalog, Product.IsClothingsUnder100);
-            Console.WriteLine("...Clothings_Under_100$-");
-            foreach (Product product in IsClothingsUnder100)
-                Console.WriteLine(product);
-        
+            //List<Product> IsInStock = Product.SearchProducts(catalog, Product.IsInStock);
+            //Console.WriteLine("...InStock-");
+            //foreach (Product product in IsInStock)
+            //    Console.WriteLine(product);
+            //Console.WriteLine("\n");
 
+            //List<Product> IsClothingsUnder100 = Product.SearchProducts(catalog, Product.IsClothingsUnder100);
+            //Console.WriteLine("...Clothings_Under_100$-");
+            //foreach (Product product in IsClothingsUnder100)
+            //    Console.WriteLine(product);
+
+
+            #endregion
+
+            #region Task03-Custom Report Generator 
+            #region 03.1
+            List<Product> products = Product.PrintReport(catalog , Product.DetailedReport);
+            #endregion
             #endregion
 
 

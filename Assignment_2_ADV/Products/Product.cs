@@ -1,42 +1,65 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using static System.Net.WebRequestMethods;
 
 namespace Assignment_2_ADV.Products
 {
     internal class Product
     {
+        #region Properites
         public int Id { get; set; }
-        public string ?Name { get; set; }
-        public string ?Category { get; set; } // "Electronics", "Clothing", "Food", "Books"
+        public string? Name { get; set; }
+        public string? Category { get; set; } 
         public double Price { get; set; }
-        public int Stock { get; set; }
+        public int Stock { get; set; } 
+        #endregion
+
+        #region Bool_Method
+        public static bool IsElectronics(Product product) => product.Category == "Electronics";
+        public static bool IsUnder50(Product product) => product.Price < 50;
+        public static bool IsInStock(Product product) => product.Stock > 0;
+        public static bool IsClothingsUnder100(Product product) => (product.Category == "Clothing" && product.Stock > 0);
+        #endregion
+
+        public static void SmallReport(Product p)=> Console.WriteLine($"{p.Name} - Price= {p.Price}$  ");
+        public static void DetailedReport(Product p) => Console.WriteLine($"[{p.Category}] Name= {p.Name} | Price :{p.Price}$ | Stock : {p.Stock} ");
+        public override string ToString() => $"{Name} - Price= {Price}$ ( Stock : {Stock} ) ";
 
         public static List<Product> SearchProducts(List<Product> products, Func<Product, bool> filter)
         {
-            List<Product> p1= new ();
+            List<Product> p1 = new();
 
-           if(products.Count > 0 && products is not null)
+            if (products.Count > 0 && products is not null)
             {
-                foreach(Product p in products)
+                foreach (Product p in products)
                 {
-                    if(filter.Invoke(p))
+                    if (filter.Invoke(p))
                     {
                         p1.Add(p);
                     }
                 }
             }
-           return p1;
+            return p1;
         }
 
-        public static bool IsElectronics(Product product) => product.Category == "Electronics";
-        public static bool IsUnder50(Product product) => product.Price < 50;
-        public static bool IsInStock(Product product) => product.Stock > 0;
-        public static bool IsClothingsUnder100(Product product) => (product.Category == "Clothing" && product.Stock > 0);
+        
+        
+        
 
-        public override string ToString()
+        public static List<Product> PrintReport(List<Product> products , Action<Product> pro)
         {
-           return $"{Name} - Price= {Price}$ ( Stock : {Stock} ) ";
+            List<Product> p1 = new();
+
+            if (products.Count > 0 && products is not null)
+            {
+                foreach (Product p in products)
+                {
+                    pro.Invoke(p);
+                }
+            }
+            return p1;
         }
     }
+
 }
